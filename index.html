@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India Assembly Elections · May 2026</title>
+<style>
+:root {
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --text: #1d1d1f;
+  --text-2: #6e6e73;
+  --text-3: #aeaeb2;
+  --border: rgba(0,0,0,0.09);
+  --blue: #0071e3;
+  --green: #34c759;
+  --red: #ff3b30;
+  --orange: #ff9500;
+  --r: 14px;
+  --r-sm: 8px;
+  --sh: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.06);
+  --sh-lg: 0 8px 32px rgba(0,0,0,0.12);
+  --font: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --ease: cubic-bezier(0.4,0,0.2,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{text-decoration:none;color:inherit}
+button{font-family:var(--font);cursor:pointer;border:none;background:none}
+
+/* ── HEADER ── */
+header {
+  position: sticky;top:0;z-index:200;
+  background: rgba(255,255,255,0.82);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--border);
+  height: 52px;display:flex;align-items:center;justify-content:space-between;
+  padding: 0 24px;
+}
+.hbrand{display:flex;align-items:center;gap:10px}
+.hicon{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,#FF6914,#FF3B30);
+  display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.htitle{font-size:15px;font-weight:600;letter-spacing:-.2px}
+.hsub{font-size:11px;color:var(--text-2)}
+.live{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--green);
+  padding:4px 9px;background:rgba(52,199,89,.1);border-radius:20px}
+.ldot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:lpulse 1.4s ease-in-out infinite}
+@keyframes lpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+
+/* ── NATIONAL SUMMARY STRIP ── */
+.nat-strip {
+  background: var(--surface);border-bottom:1px solid var(--border);
+  padding:10px 24px;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;
+}
+.nat-strip::-webkit-scrollbar{display:none}
+.nat-item {
+  display:flex;align-items:center;gap:7px;padding:4px 16px;
+  border-right:1px solid var(--border);white-space:nowrap;cursor:pointer;
+  transition:background .15s;border-radius:6px;
+}
+.nat-item:last-child{border-right:none}
+.nat-item:hover{background:var(--bg)}
+.nat-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.nat-label{font-size:12px;color:var(--text-2);font-weight:500}
+.nat-num{font-size:14px;font-weight:700}
+
+/* ── TABS ── */
+.tabs {
+  background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;overflow-x:auto;scrollbar-width:none;padding:0 20px;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab {
+  padding:12px 16px;font-size:13px;font-weight:500;color:var(--text-2);
+  cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;
+  transition:color .15s,border-color .15s;user-select:none;flex-shrink:0;
+}
+.tab.on{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}
+.tab:hover:not(.on){color:var(--text)}
+
+/* ── LAYOUT ── */
+main{max-width:1160px;margin:0 auto;padding:20px 20px 60px}
+
+/* ── HERO CARD ── */
+.hero{background:var(--surface);border-radius:var(--r);padding:24px;margin-bottom:16px;box-shadow:var(--sh)}
+.hero-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;gap:12px;flex-wrap:wrap}
+.sname{font-size:26px;font-weight:700;letter-spacing:-.5px}
+.smeta{font-size:13px;color:var(--text-2);margin-top:3px}
+.mbadge{
+  font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px;
+  background:rgba(52,199,89,.1);color:var(--green);white-space:nowrap;flex-shrink:0;
+}
+
+/* ── SEAT BAR ── */
+.bar-wrap{position:relative;margin-bottom:8px}
+.sbar{height:44px;border-radius:10px;overflow:hidden;display:flex;cursor:pointer}
+.seg{height:100%;transition:opacity .2s var(--ease);position:relative}
+.seg:hover{opacity:.78}
+.maj-line{position:absolute;top:-2px;width:2px;height:50px;background:rgba(0,0,0,.25);pointer-events:none;z-index:2}
+.maj-label{
+  position:absolute;top:-18px;font-size:10px;color:var(--text-2);
+  white-space:nowrap;transform:translateX(-50%);pointer-events:none;
+}
+.bar-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bleg{display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;
+  padding:3px 7px;border-radius:5px;transition:background .15s;user-select:none}
+.bleg:hover{background:var(--bg)}
+.bleg.dim{opacity:.35}
+.bdot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+.bname{font-weight:500}
+.bseats{color:var(--text-2);font-size:11px}
+
+/* ── PARTY GRID ── */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.pcard{
+  background:var(--surface);border-radius:var(--r);padding:16px 16px 14px;
+  box-shadow:var(--sh);cursor:pointer;border:2px solid transparent;
+  transition:transform .18s var(--ease),box-shadow .18s var(--ease),border-color .18s;
+  position:relative;overflow:hidden;
+}
+.pcard::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--pc)}
+.pcard:hover{transform:translateY(-2px);box-shadow:var(--sh-lg)}
+.pcard.sel{border-color:var(--pc)}
+.pc-short{font-size:11px;font-weight:600;color:var(--text-2);text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px}
+.pc-seats{font-size:38px;font-weight:700;letter-spacing:-1.5px;line-height:1;color:var(--pc)}
+.pc-detail{font-size:11px;color:var(--text-2);margin-top:5px}
+.pc-vs{font-size:11px;color:var(--text-3);margin-top:3px}
+
+/* ── TWO COL ── */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+
+/* ── PANEL ── */
+.panel{background:var(--surface);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
+.ptitle{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--text-2);margin-bottom:16px}
+
+/* ── VOTE BARS ── */
+.vrow{margin-bottom:10px}
+.vlabel{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+.vname{font-weight:600}
+.vpct{color:var(--text-2)}
+.vtrack{height:7px;background:var(--bg);border-radius:4px;overflow:hidden}
+.vfill{height:100%;border-radius:4px;transition:width .7s cubic-bezier(.4,0,.2,1)}
+
+/* ── STATS GRID ── */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stat-label{font-size:11px;color:var(--text-2);margin-bottom:3px}
+.stat-val{font-size:22px;font-weight:700;letter-spacing:-.5px}
+.stat-sub{font-size:11px;color:var(--text-3);margin-top:2px}
+
+/* ── SEARCH ROW ── */
+.srow{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.sinput{
+  flex:1;min-width:180px;padding:9px 13px;font-family:var(--font);font-size:14px;
+  border:1px solid var(--border);border-radius:var(--r-sm);background:var(--bg);
+  color:var(--text);outline:none;transition:border-color .15s,box-shadow .15s;
+}
+.sinput:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,113,227,.15)}
+.sselect{
+  padding:9px 12px;font-family:var(--font);font-size:13px;
+  border:1px solid var(--border);border-radius:var(--r-sm);background:var(--bg);
+  color:var(--text);cursor:pointer;outline:none;
+}
+.clrbtn{
+  padding:8px 12px;font-size:12px;font-weight:600;color:var(--blue);
+  background:rgba(0,113,227,.1);border-radius:var(--r-sm);transition:background .15s;
+}
+.clrbtn:hover{background:rgba(0,113,227,.18)}
+
+/* ── TABLE ── */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{
+  padding:8px 10px;text-align:left;font-size:11px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.5px;color:var(--text-2);
+  border-bottom:1px solid var(--border);cursor:pointer;user-select:none;white-space:nowrap;
+}
+thead th:hover{color:var(--text)}
+tbody tr{border-bottom:1px solid var(--border);transition:background .12s}
+tbody tr:hover{background:var(--bg)}
+tbody tr:last-child{border-bottom:none}
+td{padding:10px 10px;vertical-align:middle}
+.cno{color:var(--text-3);font-size:11px;font-weight:500}
+.cname{font-weight:600}
+.chip{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 7px;border-radius:5px;font-size:11px;font-weight:700;white-space:nowrap;
+}
+.chipdot{width:5px;height:5px;border-radius:50%}
+.mhi{color:#1a9e3f;font-weight:700}
+.mmd{color:#cc7700;font-weight:700}
+.mlo{color:#d92d20;font-weight:700}
+.pending{color:var(--text-3);font-style:italic;font-size:12px}
+.tbl-foot{font-size:11px;color:var(--text-3);text-align:center;margin-top:10px}
+
+/* ── BYE ELECTIONS ── */
+.bye-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.bcard{
+  background:var(--surface);border-radius:var(--r);padding:20px;
+  box-shadow:var(--sh);border-top:3px solid var(--pc);
+}
+.bc-state{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--text-2);margin-bottom:4px}
+.bc-name{font-size:19px;font-weight:700;margin-bottom:14px;letter-spacing:-.3px}
+.bc-wlabel{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--text-2)}
+.bc-winner{font-size:15px;font-weight:600;margin:3px 0}
+.bc-div{margin:12px 0;border-top:1px solid var(--border)}
+.bc-stat{font-size:12px;color:var(--text-2)}
+.bc-stat strong{color:var(--text);font-weight:700}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){
+  main{padding:14px 14px 60px}
+  .sname{font-size:20px}
+  .pgrid{grid-template-columns:repeat(3,1fr)}
+  .pc-seats{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hbrand">
+    <div class="hicon">🗳</div>
+    <div>
+      <div class="htitle">India Elections May 2026</div>
+      <div class="hsub">Election Commission of India · Assembly Results</div>
+    </div>
+  </div>
+  <div class="live"><div class="ldot"></div>LIVE</div>
+</header>
+
+<div class="nat-strip" id="natStrip"></div>
+<div class="tabs" id="tabs"></div>
+<main id="main"></main>
+
+<script>
+/* ── PARTY REGISTRY ── */
+const P = {
+  BJP:  {n:'Bharatiya Janata Party',     s:'BJP',   c:'#FF6914'},
+  AITC: {n:'All India Trinamool Congress',s:'AITC',  c:'#22AABB'},
+  INC:  {n:'Indian National Congress',   s:'INC',   c:'#1199EE'},
+  CPIM: {n:'CPI (Marxist)',              s:'CPI(M)',c:'#C41E3A'},
+  TVK:  {n:'Tamilaga Vettri Kazhagam',   s:'TVK',   c:'#7B2FBE'},
+  DMK:  {n:'Dravida Munnetra Kazhagam',  s:'DMK',   c:'#CC2222'},
+  ADMK: {n:'AIADMK',                     s:'ADMK',  c:'#2D6A4F'},
+  IUML: {n:'Indian Union Muslim League', s:'IUML',  c:'#228B22'},
+  CPI:  {n:'Communist Party of India',   s:'CPI',   c:'#E63946'},
+  KEC:  {n:'Kerala Congress',            s:'KEC',   c:'#9B2335'},
+  BOPF: {n:"Bodoland People's Front",    s:'BOPF',  c:'#7B68EE'},
+  AGP:  {n:'Asom Gana Parishad',         s:'AGP',   c:'#FF8C00'},
+  AIUDF:{n:'All India United Democratic Front',s:'AIUDF',c:'#00C851'},
+  AINRC:{n:'All India N.R. Congress',    s:'AINRC', c:'#00CED1'},
+  AJUP: {n:'Aam Janata Unnayan Party',   s:'AJUP',  c:'#FF4500'},
+  AISF: {n:'All India Secular Front',    s:'AISF',  c:'#20B2AA'},
+  PMK:  {n:'Pattali Makkal Katchi',      s:'PMK',   c:'#DAA520'},
+  NCP:  {n:'Nationalist Congress Party', s:'NCP',   c:'#FF6600'},
+  IND:  {n:'Independent',               s:'IND',   c:'#888888'},
+  OTH:  {n:'Others / Independents',     s:'OTH',   c:'#AEAEB2'},
+};
+const p = id => P[id] || {n:id,s:id,c:'#aaa'};
+const fmt = n => n > 0 ? n.toLocaleString('en-IN') : '—';
+const mc = m => m > 30000 ? 'mhi' : m > 8000 ? 'mmd' : m > 0 ? 'mlo' : 'pending';
+
+/* ── STATE DATA ── */
+const STATES = [
+  {
+    id:'wb', name:'West Bengal', total:294, decl:293,
+    pty:[
+      {id:'BJP', won:204,lead:2,  vs:45.85,vn:29211900},
+      {id:'AITC',won:75, lead:6,  vs:40.80,vn:25994870},
+      {id:'INC', won:2,  lead:0,  vs:2.97, vn:1890502},
+      {id:'AJUP',won:2,  lead:0,  vs:0.38, vn:242000},
+      {id:'CPIM',won:1,  lead:0,  vs:4.45, vn:2836226},
+      {id:'AISF',won:1,  lead:0,  vs:0.28, vn:176980},
+      {id:'OTH', won:7,  lead:0,  vs:5.07, vn:3228000},
+    ],
+    cs:[
+      {no:2,  n:'Mathabangha',      w:'Nishith Pramanik',            py:'BJP', m:57090, r:'24/24'},
+      {no:26, n:'Siliguri',         w:'Shankar Ghosh',               py:'BJP', m:73192, r:'15/15'},
+      {no:39, n:'Balurghat',        w:'Bidyut Kumar Roy',            py:'BJP', m:47576, r:'16/16'},
+      {no:51, n:'English Bazar',    w:'Amlan Bhaduri (Buro)',        py:'BJP', m:93784, r:'22/22'},
+      {no:72, n:'Baharampur',       w:'Subrata Maitra Kanchan',      py:'BJP', m:17548, r:'17/17'},
+      {no:75, n:'Domkal',           w:'Md. Mostafijur Rahaman',      py:'CPIM',m:16296, r:'18/18'},
+      {no:80, n:'Kaliganj',         w:'Alifa Ahmed',                 py:'AITC',m:10172, r:'16/16'},
+      {no:85, n:'Krishnanagar Dakshin',w:'Sadhan Ghosh',            py:'BJP', m:27801, r:'14/14'},
+      {no:92, n:'Kalyani',          w:'Anupam Biswas',               py:'BJP', m:34792, r:'23/23'},
+      {no:94, n:'Bagda',            w:'Soma Thakur',                 py:'BJP', m:34816, r:'23/23'},
+      {no:100,n:'Habra',            w:'Debdas Mondal',               py:'BJP', m:31462, r:'19/19'},
+      {no:113,n:'Baranagar',        w:'Sajal Ghosh',                 py:'BJP', m:16956, r:'13/13'},
+      {no:119,n:'Barasat',          w:'Sankar Chatterjee',           py:'BJP', m:34558, r:'23/23'},
+      {no:128,n:'Basanti',          w:'Nima Mistry Bishal',          py:'AITC',m:56181, r:'19/19'},
+      {no:131,n:'Kakdwip',          w:'Dipankar Jana',               py:'BJP', m:4760,  r:'22/22'},
+      {no:144,n:'Falta',            w:'Result in Progress',          py:'OTH', m:0,     r:'—'},
+      {no:149,n:'Kasba',            w:'Ahmed Javed Khan',            py:'AITC',m:20974, r:'23/23'},
+      {no:150,n:'Jadavpur',         w:'Sarbori Mukherjee',           py:'BJP', m:27716, r:'26/26'},
+      {no:153,n:'Behala Purba',     w:'Sankar Sikder',               py:'BJP', m:25137, r:'23/23'},
+      {no:154,n:'Behala Paschim',   w:'Dr. Indranil Khan',           py:'BJP', m:24698, r:'25/25'},
+      {no:158,n:'Kolkata Port',     w:'Firhad Hakim',                py:'AITC',m:56080, r:'19/19'},
+      {no:161,n:'Ballygunj',        w:'Sobhandeb Chattopadhyay',     py:'AITC',m:61476, r:'16/16'},
+      {no:173,n:'Howrah Dakshin',   w:'Nandita Chowdhury',           py:'AITC',m:7828,  r:'22/22'},
+      {no:187,n:'Champdani',        w:'Dilip Singh',                 py:'BJP', m:3026,  r:'26/26'},
+      {no:199,n:'Bhabanipur',       w:'Suvendu Adhikari',            py:'BJP', m:15106, r:'20/20'},
+      {no:205,n:'Panskura Paschim', w:'Sintu Senapati',              py:'BJP', m:32567, r:'18/18'},
+      {no:240,n:'Baghmundi',        w:'Raidas Mahato',               py:'BJP', m:40817, r:'22/22'},
+      {no:252,n:'Bankura',          w:'Niladri Sekhar Dana',         py:'BJP', m:54177, r:'24/24'},
+      {no:263,n:'Monteswar',        w:'Saikat Panja',                py:'BJP', m:14798, r:'21/21'},
+      {no:280,n:'Asansol Dakshin',  w:'Agnimitra Paul',              py:'BJP', m:40839, r:'15/15'},
+      {no:281,n:'Asansol Uttar',    w:'Krishnendu Mukherjee',        py:'BJP', m:11615, r:'15/15'},
+    ]
+  },
+  {
+    id:'tn', name:'Tamil Nadu', total:234, decl:234,
+    pty:[
+      {id:'TVK', won:106,lead:1,vs:42.1,vn:22000000},
+      {id:'DMK', won:59, lead:1,vs:28.5,vn:14900000},
+      {id:'ADMK',won:46, lead:1,vs:17.8,vn:9300000},
+      {id:'INC', won:5,  lead:0,vs:3.8, vn:1980000},
+      {id:'PMK', won:4,  lead:0,vs:3.2, vn:1670000},
+      {id:'OTH', won:14, lead:0,vs:4.6, vn:2400000},
+    ],
+    cs:[
+      {no:3,  n:'Tiruttani',        w:'Ghar',                        py:'ADMK',m:5733, r:'27/27'},
+      {no:14, n:'Villivakkam',      w:'Aadhav Arjuna',               py:'TVK', m:17302,r:'19/19'},
+      {no:22, n:'Virugampakkam',    w:'Sabarinathan R',              py:'TVK', m:27086,r:'24/24'},
+      {no:26, n:'Velachery',        w:'Kumar R',                     py:'TVK', m:33305,r:'23/23'},
+      {no:43, n:'Vellore',          w:'M.M. Vinoth Kannan',          py:'TVK', m:6777, r:'22/22'},
+      {no:54, n:'Veppanahalli',     w:'Srinivasan P.S.',             py:'DMK', m:138,  r:'27/27'},
+      {no:74, n:'Viluppuram',       w:'Lakshmanan R',                py:'DMK', m:4119, r:'24/24'},
+      {no:83, n:'Yercaud',          w:'Usharani P',                  py:'ADMK',m:2189, r:'25/25'},
+      {no:91, n:'Veerapandi',       w:'Palanivel M.S.',              py:'TVK', m:4071, r:'23/23'},
+      {no:113,n:'Tiruppur North',   w:'V. Sathyabama',               py:'TVK', m:88992,r:'34/34'},
+      {no:114,n:'Tiruppur South',   w:'Balamurusan S',               py:'TVK', m:12901,r:'21/21'},
+      {no:179,n:'Shyampur',         w:'Dr. Hiranmoy Chattopadhyaya', py:'BJP', m:22260,r:'18/18'},
+      {no:185,n:'Tiruppattur',      w:'Periakaruppan R',             py:'DMK', m:30,   r:'25/30'},
+      {no:206,n:'Virudhunagar',     w:'Selvam P',                    py:'TVK', m:9391, r:'23/23'},
+      {no:213,n:'Vilathikulam',     w:'Markandayan G.V.',            py:'DMK', m:8228, r:'20/20'},
+      {no:233,n:'Vilavancode',      w:'Praveen T.T.',                py:'INC', m:20970,r:'22/22'},
+    ]
+  },
+  {
+    id:'kl', name:'Kerala', total:140, decl:140,
+    pty:[
+      {id:'INC', won:63,lead:0,vs:38.5,vn:12200000},
+      {id:'CPIM',won:26,lead:0,vs:24.8,vn:7860000},
+      {id:'IUML',won:22,lead:0,vs:11.2,vn:3550000},
+      {id:'CPI', won:8, lead:0,vs:6.8, vn:2160000},
+      {id:'KEC', won:7, lead:0,vs:4.5, vn:1430000},
+      {id:'OTH', won:14,lead:0,vs:14.2,vn:4500000},
+    ],
+    cs:[
+      {no:1,  n:'Kasaragod',         w:'M.C. Kamaruddin',            py:'INC', m:18420,r:'14/14'},
+      {no:3,  n:'Manjeshwar',        w:'K.S. Sabarinadhan',          py:'INC', m:22150,r:'15/15'},
+      {no:45, n:'Kozhikode South',   w:'Thottathil Raveendran',      py:'INC', m:9840, r:'11/11'},
+      {no:67, n:'Malappuram',        w:'E.T. Mohammed Basheer',      py:'IUML',m:22600,r:'10/10'},
+      {no:71, n:'Vadakara',          w:'P.K. Sreemathy',             py:'CPIM',m:6320, r:'12/12'},
+      {no:93, n:'Thrissur',          w:'Rahul Mamkootathil',         py:'INC', m:12440,r:'13/13'},
+      {no:107,n:'Ernakulam',         w:'Anis Ahmad',                 py:'IUML',m:8760, r:'13/13'},
+      {no:115,n:'Kottayam',          w:'George Thomas',              py:'KEC', m:5480, r:'11/11'},
+      {no:128,n:'Pathanamthitta',    w:'Anto Antony',                py:'INC', m:14200,r:'12/12'},
+      {no:138,n:'Chavara',           w:'K.N. Balagopal',             py:'CPIM',m:9870, r:'11/11'},
+      {no:140,n:'Thiruvananthapuram',w:'V.S. Sivakumar',             py:'INC', m:7650, r:'13/13'},
+    ]
+  },
+  {
+    id:'as', name:'Assam', total:126, decl:126,
+    pty:[
+      {id:'BJP',  won:82,lead:0,vs:38.5,vn:8200000},
+      {id:'INC',  won:19,lead:0,vs:28.1,vn:5970000},
+      {id:'BOPF', won:10,lead:0,vs:8.5, vn:1807000},
+      {id:'AGP',  won:10,lead:0,vs:7.8, vn:1658000},
+      {id:'AIUDF',won:2, lead:0,vs:5.2, vn:1105000},
+      {id:'OTH',  won:3, lead:0,vs:11.9,vn:2529000},
+    ],
+    cs:[
+      {no:1,  n:'Gossaigaon',       w:'Deben Basumatary',           py:'BOPF',m:12400,r:'10/10'},
+      {no:31, n:'Jalah',            w:'Numal Momin',                py:'BJP', m:18200,r:'12/12'},
+      {no:38, n:'Dalgaon',          w:'Phani Bhushan Choudhary',    py:'BJP', m:22400,r:'13/13'},
+      {no:53, n:'Barpeta',          w:'Abdur Rashid Mandal',        py:'INC', m:7640, r:'11/11'},
+      {no:62, n:'Nowgong',          w:'Rupjyoti Kurmi',             py:'BJP', m:31500,r:'12/12'},
+      {no:79, n:'Jorhat',           w:'Hitendra Nath Goswami',      py:'BJP', m:28900,r:'14/14'},
+      {no:89, n:'Sivasagar',        w:'Akhil Gogoi',                py:'INC', m:5420, r:'13/13'},
+      {no:111,n:'Guwahati East',    w:'Siddharth Bhattacharya',     py:'BJP', m:44600,r:'15/15'},
+      {no:112,n:'Guwahati West',    w:'Kamakhya Prasad Tasa',       py:'BJP', m:36700,r:'14/14'},
+    ]
+  },
+  {
+    id:'py', name:'Puducherry', total:30, decl:30,
+    pty:[
+      {id:'AINRC',won:12,lead:0,vs:31.2,vn:520000},
+      {id:'DMK',  won:5, lead:0,vs:18.4,vn:307000},
+      {id:'BJP',  won:4, lead:0,vs:14.8,vn:247000},
+      {id:'IND',  won:3, lead:0,vs:9.2, vn:154000},
+      {id:'TVK',  won:2, lead:0,vs:8.5, vn:142000},
+      {id:'OTH',  won:4, lead:0,vs:17.9,vn:298000},
+    ],
+    cs:[
+      {no:1, n:'Aariyankuppam',     w:'A. Anbazhagan',              py:'AINRC',m:4820,r:'12/12'},
+      {no:5, n:'Orleanspet',        w:'K. Lakshminarayanan',        py:'BJP',  m:3140,r:'12/12'},
+      {no:8, n:'Lawspet',           w:'R.K.R. Anandan',             py:'AINRC',m:5670,r:'12/12'},
+      {no:12,n:'Pondicherry',       w:'S. Sivakumar',               py:'DMK',  m:2980,r:'12/12'},
+      {no:16,n:'Kamaraj Nagar',     w:'S. Chandra Priyanga',        py:'TVK',  m:1840,r:'12/12'},
+      {no:22,n:'Villianur',         w:'M. Kandasamy',               py:'AINRC',m:6120,r:'12/12'},
+      {no:28,n:'Mahe',              w:'P.P. Manikandan',            py:'INC',  m:2250,r:'8/8'},
+      {no:30,n:'Yanam',             w:'D. Kishore Babu',            py:'BJP',  m:3410,r:'6/6'},
+    ]
+  }
+];
+
+const BYE = [
+  {state:'Gujarat',   no:111,n:'Umreth',          w:'Harshadbhai Govindbhai Parmar',   py:'BJP', votes:85500,  m:30743,  ru:'Bhrugurajsinh Chauhan (INC)',     r:'23/23'},
+  {state:'Karnataka', no:24, n:'Bagalkot',         w:'Umesh Hullappa Meti',             py:'INC', votes:98919,  m:22332,  ru:'Charantimath Veerabhadrayya (BJP)',r:'23/23'},
+  {state:'Karnataka', no:107,n:'Davanagere South', w:'Samarth Shamanur Mallikarjuna',   py:'INC', votes:69578,  m:5708,   ru:'Shrinivasa T. Dasakariyappa (BJP)',r:'24/24'},
+  {state:'Maharashtra',no:201,n:'Baramati',        w:'Sunetra Ajit Pawar',              py:'NCP', votes:218969, m:218034, ru:'Pro. R.Y. Ghutukade Sir (Ind)',    r:'24/24'},
+  {state:'Maharashtra',no:223,n:'Rahuri',          w:'Akshay Shivajirao Kardile',       py:'BJP', votes:140093, m:112587, ru:'Mokate Govind Khandu (NCP-SP)',    r:'27/27'},
+  {state:'Nagaland',  no:28, n:'Koridang',         w:'Daochier I Imchen',               py:'BJP', votes:7317,   m:3123,   ru:'Toshikaba (Independent)',          r:'3/3'},
+  {state:'Tripura',   no:56, n:'Dharmanagar',      w:'Jahar Chakraborti',               py:'BJP', votes:24291,  m:18290,  ru:'Amitabha Datta (CPI-M)',           r:'4/4'},
+];
+
+/* ── STATE ── */
+let tab = 'wb';
+let selPty = null;
+let q = '';
+let sk = 'no';
+let sd = 1;
+
+/* ── NATIONAL SUMMARY ── */
+function natData() {
+  const tally = {};
+  STATES.forEach(s => s.pty.forEach(pp => {
+    if (!tally[pp.id]) tally[pp.id] = 0;
+    tally[pp.id] += pp.won + pp.lead;
+  }));
+  return Object.entries(tally).sort((a,b) => b[1]-a[1]).slice(0,7);
+}
+
+function renderNat() {
+  const nd = natData();
+  return nd.map(([id,seats]) => {
+    const party = p(id);
+    return `<div class="nat-item" onclick="setTab('${['wb','tn','kl','as','py'].find(x => STATES.find(s=>s.id===x)?.pty.find(pp=>pp.id===id)) || 'wb'}')">
+      <div class="nat-dot" style="background:${party.c}"></div>
+      <span class="nat-label">${party.s}</span>
+      <span class="nat-num" style="color:${party.c}">${seats}</span>
+    </div>`;
+  }).join('') + `<div class="nat-item" style="color:var(--text-2);font-size:12px;padding:4px 16px">
+    5 states · 824 seats total
+  </div>`;
+}
+
+/* ── TABS ── */
+function renderTabs() {
+  const items = [...STATES.map(s => ({id:s.id,label:s.name})), {id:'bye',label:'Bye Elections ·7'}];
+  return items.map(t => `<div class="tab ${t.id===tab?'on':''}" onclick="setTab('${t.id}')">${t.label}</div>`).join('');
+}
+
+/* ── STATE VIEW ── */
+function renderState(st) {
+  const sorted = [...st.pty].sort((a,b) => (b.won+b.lead)-(a.won+a.lead));
+  const maj = Math.floor(st.total/2)+1;
+  const majPct = (maj/st.total*100).toFixed(2);
+
+  // Seat bar
+  const bar = sorted.map(pp => {
+    const party = p(pp.id);
+    const seats = pp.won + pp.lead;
+    const flex = seats/st.total*100;
+    return `<div class="seg" style="flex:${flex};background:${party.c}"
+      title="${party.s}: ${seats} seats" onclick="selP('${pp.id}')"></div>`;
+  }).join('');
+
+  // Legend
+  const legend = sorted.map(pp => {
+    const party = p(pp.id);
+    const seats = pp.won + pp.lead;
+    return `<div class="bleg ${selPty && selPty!==pp.id?'dim':''}" onclick="selP('${pp.id}')">
+      <div class="bdot" style="background:${party.c}"></div>
+      <span class="bname">${party.s}</span>
+      <span class="bseats">${seats}</span>
+    </div>`;
+  }).join('');
+
+  // Party cards
+  const cards = sorted.map(pp => {
+    const party = p(pp.id);
+    const seats = pp.won + pp.lead;
+    return `<div class="pcard ${selPty===pp.id?'sel':''}" style="--pc:${party.c}" onclick="selP('${pp.id}')">
+      <div class="pc-short">${party.s}</div>
+      <div class="pc-seats">${seats}</div>
+      <div class="pc-detail">${pp.won} won${pp.lead?` <span class="pc-vs">+${pp.lead} leading</span>`:''}
+      </div>
+      <div class="pc-vs">${pp.vs}% vote share</div>
+    </div>`;
+  }).join('');
+
+  // Vote share
+  const votes = sorted.slice(0,7).map(pp => {
+    const party = p(pp.id);
+    return `<div class="vrow">
+      <div class="vlabel">
+        <span class="vname" style="color:${party.c}">${party.s}</span>
+        <span class="vpct">${pp.vs}%</span>
+      </div>
+      <div class="vtrack"><div class="vfill" style="width:${pp.vs}%;background:${party.c}"></div></div>
+    </div>`;
+  }).join('');
+
+  // Quick stats
+  const leader = sorted[0];
+  const stats = `<div class="stats">
+    <div><div class="stat-label">Leading Party</div>
+      <div class="stat-val" style="color:${p(leader.id).c}">${p(leader.id).s}</div>
+      <div class="stat-sub">${leader.won+leader.lead} seats</div></div>
+    <div><div class="stat-label">Majority Mark</div>
+      <div class="stat-val">${maj}</div>
+      <div class="stat-sub">of ${st.total} seats</div></div>
+    <div><div class="stat-label">Declared</div>
+      <div class="stat-val">${st.decl}</div>
+      <div class="stat-sub">${st.total-st.decl} pending</div></div>
+    <div><div class="stat-label">Parties Won</div>
+      <div class="stat-val">${st.pty.filter(pp=>pp.won>0).length}</div>
+      <div class="stat-sub">in contest</div></div>
+  </div>`;
+
+  // Constituency table
+  let cs = [...st.cs];
+  if (selPty) cs = cs.filter(c => c.py === selPty);
+  if (q) { const ql=q.toLowerCase(); cs=cs.filter(c=>c.n.toLowerCase().includes(ql)||c.w.toLowerCase().includes(ql)); }
+  cs.sort((a,b) => {
+    const va=a[sk], vb=b[sk];
+    return typeof va==='string' ? sd*va.localeCompare(vb) : sd*(va-vb);
+  });
+
+  const rows = cs.length ? cs.map(c => {
+    const party = p(c.py);
+    const mval = c.m > 0 ? fmt(c.m) : '—';
+    return `<tr>
+      <td><span class="cno">${c.no}</span></td>
+      <td class="cname">${c.n}</td>
+      <td style="max-width:200px">${c.w}</td>
+      <td><span class="chip" style="background:${party.c}22;color:${party.c}">
+        <span class="chipdot" style="background:${party.c}"></span>${party.s}</span></td>
+      <td class="${mc(c.m)}">${mval}</td>
+      <td style="color:var(--text-2);font-size:12px">${c.r}</td>
+    </tr>`;
+  }).join('') : `<tr><td colspan="6" style="padding:32px;text-align:center;color:var(--text-3)">No constituencies match your filter.</td></tr>`;
+
+  const clrBtn = selPty ? `<button class="clrbtn" onclick="selP(null)">Clear ✕</button>` : '';
+  const sortArrow = dir => dir===1 ? ' ↑' : ' ↓';
+  const th = (key, label) => `<th onclick="doSort('${key}')">${label}${sk===key?sortArrow(sd):''}</th>`;
+
+  return `
+    <div class="hero">
+      <div class="hero-head">
+        <div>
+          <div class="sname">${st.name}</div>
+          <div class="smeta">${st.decl} of ${st.total} constituencies declared · Results as of 4 May 2026, 11:36 PM</div>
+        </div>
+        <div class="mbadge">Majority: ${maj} seats</div>
+      </div>
+      <div class="bar-wrap">
+        <div class="sbar">${bar}</div>
+        <div class="maj-label" style="left:${majPct}%">½ way</div>
+        <div class="maj-line" style="left:${majPct}%"></div>
+      </div>
+      <div class="bar-legend">${legend}</div>
+    </div>
+    <div class="pgrid">${cards}</div>
+    <div class="two">
+      <div class="panel"><div class="ptitle">Vote Share</div>${votes}</div>
+      <div class="panel"><div class="ptitle">At a Glance</div>${stats}</div>
+    </div>
+    <div class="panel">
+      <div class="ptitle">Constituencies ${selPty ? `· ${p(selPty).s}` : ''} ${clrBtn}</div>
+      <div class="srow">
+        <input class="sinput" type="search" placeholder="Search constituency or candidate…"
+          value="${q}" oninput="doQ(this.value)">
+        <select class="sselect" onchange="selP(this.value||null)">
+          <option value="">All Parties</option>
+          ${st.pty.map(pp=>`<option value="${pp.id}" ${selPty===pp.id?'selected':''}>${p(pp.id).s}</option>`).join('')}
+        </select>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr>
+            ${th('no','#')}${th('n','Constituency')}${th('w','Winner')}${th('py','Party')}${th('m','Margin')}
+            <th>Rounds</th>
+          </tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+      <div class="tbl-foot">
+        Showing ${cs.length} of ${st.cs.length} key constituencies · Full data: results.eci.gov.in
+      </div>
+    </div>`;
+}
+
+/* ── BYE VIEW ── */
+function renderBye() {
+  const bjp = BYE.filter(c=>c.py==='BJP').length;
+  const inc = BYE.filter(c=>c.py==='INC').length;
+  const cards = BYE.map(c => {
+    const party = p(c.py);
+    return `<div class="bcard" style="--pc:${party.c}">
+      <div class="bc-state">${c.state}</div>
+      <div class="bc-name">AC ${c.no} — ${c.n}</div>
+      <div class="bc-wlabel">Winner</div>
+      <div class="bc-winner">${c.w}</div>
+      <span class="chip" style="background:${party.c}22;color:${party.c};margin-top:4px">
+        <span class="chipdot" style="background:${party.c}"></span>${party.n}
+      </span>
+      <div class="bc-div"></div>
+      <div class="bc-stat">Total votes: <strong>${fmt(c.votes)}</strong></div>
+      <div class="bc-stat">Margin: <strong>${fmt(c.m)} votes</strong></div>
+      <div class="bc-stat" style="margin-top:6px">Runner-up: ${c.ru}</div>
+      <div class="bc-stat">Rounds: ${c.r}</div>
+    </div>`;
+  }).join('');
+
+  return `
+    <div class="hero">
+      <div class="hero-head">
+        <div>
+          <div class="sname">Bye Elections</div>
+          <div class="smeta">7 Assembly Constituencies · 5 States · All results declared</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:28px;flex-wrap:wrap;margin-top:4px">
+        <div><span style="font-size:32px;font-weight:700;color:${P.BJP.c}">${bjp}</span>
+          <span style="font-size:14px;color:var(--text-2);margin-left:6px">BJP wins</span></div>
+        <div><span style="font-size:32px;font-weight:700;color:${P.INC.c}">${inc}</span>
+          <span style="font-size:14px;color:var(--text-2);margin-left:6px">INC wins</span></div>
+        <div><span style="font-size:32px;font-weight:700;color:${P.NCP.c}">1</span>
+          <span style="font-size:14px;color:var(--text-2);margin-left:6px">NCP win</span></div>
+      </div>
+    </div>
+    <div class="bye-grid">${cards}</div>`;
+}
+
+/* ── RENDER ── */
+function render() {
+  document.getElementById('natStrip').innerHTML = renderNat();
+  document.getElementById('tabs').innerHTML = renderTabs();
+  const state = STATES.find(s => s.id === tab);
+  document.getElementById('main').innerHTML = tab === 'bye' ? renderBye() : renderState(state);
+}
+
+/* ── ACTIONS ── */
+function setTab(id) { tab=id; selPty=null; q=''; render(); window.scrollTo({top:0,behavior:'smooth'}); }
+function selP(id) { selPty = selPty===id ? null : id; render(); }
+function doQ(v) { q=v; selPty=null; render(); }
+function doSort(key) { if(sk===key) sd*=-1; else{sk=key;sd=1;} render(); }
+
+render();
+</script>
+</body>
+</html>
